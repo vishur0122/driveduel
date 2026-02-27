@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="DriveDuel — Compare cars side by side before buying. Professional automotive comparison platform.">
+    <title>DriveDuel — Compare Cars Before You Buy</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ===================== NAVIGATION BAR ===================== -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Drive<span>Duel</span></a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#comparison">Compare</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===================== SECTION 1: INTRODUCTION + REGISTRATION ===================== -->
+    <header id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Drive<span class="highlight">Duel</span></h1>
+            <p class="tagline">Your Ultimate Car Comparison Platform</p>
+            <p class="intro-text">
+                DriveDuel helps you compare cars side-by-side before making a purchase decision.
+                Explore categories, pick your favourites, and see how they stack up — all in one place.
+            </p>
+            <a href="#register" class="btn btn-primary">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Registration Form -->
+    <section id="register" class="section register-section">
+        <div class="container">
+            <h2 class="section-title">Legal <span class="highlight">Registration</span></h2>
+            <p class="section-subtitle">Create your free account to start comparing vehicles.</p>
+
+            <form id="registrationForm" class="registration-form" novalidate>
+                <div class="form-group">
+                    <label for="fullName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    <span class="error-msg" id="nameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="req">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    <span class="error-msg" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number <span class="req">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                    <span class="error-msg" id="phoneError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City <span class="req">*</span></label>
+                    <input type="text" id="city" name="city" placeholder="Your city" required>
+                    <span class="error-msg" id="cityError"></span>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I accept the <a href="#" class="terms-link">Terms &amp; Conditions</a> <span
+                            class="req">*</span></label>
+                    <span class="error-msg" id="termsError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Submit Registration</button>
+
+                <!-- Success message (hidden by default) -->
+                <div class="success-message" id="successMessage">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <p>Registration successful! Welcome to DriveDuel.</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION 2: CAR CATEGORIES ===================== -->
+    <section id="categories" class="section categories-section">
+        <div class="container">
+            <h2 class="section-title">Browse by <span class="highlight">Category</span></h2>
+            <p class="section-subtitle">Select a category to explore vehicles and add them to your comparison list.</p>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="cat-tab active" data-category="suv">SUV</button>
+                <button class="cat-tab" data-category="sedan">Sedan</button>
+                <button class="cat-tab" data-category="offroad">Off-Roading</button>
+                <button class="cat-tab" data-category="midsize">Mid-Size Family</button>
+            </div>
+
+            <!-- Car Cards Container (dynamically populated by JS) -->
+            <div class="car-cards-grid" id="carCardsGrid">
+                <!-- Cards will be injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION 3: COMPARISON TABLE ===================== -->
+    <section id="comparison" class="section comparison-section">
+        <div class="container">
+            <h2 class="section-title">Car <span class="highlight">Comparison</span></h2>
+            <p class="section-subtitle">Compare selected vehicles side by side. Cars must be within a $5,000 price
+                range.</p>
+
+            <div id="comparisonArea">
+                <div class="empty-comparison" id="emptyComparison">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <p>No cars selected for comparison yet.<br>Go to <a href="#categories">Categories</a> and add cars
+                        to compare.</p>
+                </div>
+                <div class="comparison-table-wrapper" id="comparisonTableWrapper" style="display:none;">
+                    <table class="comparison-table" id="comparisonTable">
+                        <!-- Dynamically generated -->
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTION 4: DEALER / FOOTER ===================== -->
+    <footer id="contact" class="footer-section">
+        <div class="container footer-grid">
+            <!-- Company Info -->
+            <div class="footer-col">
+                <h3 class="footer-logo">Drive<span class="highlight">Duel</span> Auto Dealers</h3>
+                <p class="footer-desc">
+                    DriveDuel Auto Dealers is your one-stop destination for unbiased vehicle comparisons
+                    and competitive pricing. We connect buyers with certified dealerships nationwide.
+                </p>
+            </div>
+
+            <!-- Office Address -->
+            <div class="footer-col">
+                <h4>Office Address</h4>
+                <p><i class="fa-solid fa-location-dot"></i> 1234 Motor Avenue, Suite 500<br>Detroit, MI 48201, USA</p>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-phone"></i> Customer Care: +1 (800) 555-0199</p>
+                <p><i class="fa-solid fa-phone"></i> Sales: +1 (800) 555-0200</p>
+                <p><i class="fa-solid fa-envelope"></i> info@driveduel.demo</p>
+            </div>
+
+            <!-- Working Hours + Social -->
+            <div class="footer-col">
+                <h4>Working Hours</h4>
+                <p><i class="fa-solid fa-clock"></i> Mon – Fri: 9:00 AM – 7:00 PM</p>
+                <p><i class="fa-solid fa-clock"></i> Sat: 10:00 AM – 4:00 PM</p>
+                <p><i class="fa-solid fa-clock"></i> Sun: Closed</p>
+
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 DriveDuel Auto Dealers. All rights reserved. <em>Demo use only.</em></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
